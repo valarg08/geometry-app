@@ -1,0 +1,177 @@
+.lesson-view {
+  max-width: 860px;
+
+  .lesson-header {
+    margin-bottom: 2rem;
+
+    .section-num {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e8ecf0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f1f5f9;
+    }
+  }
+
+  .objectives ul {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    li {
+      color: #1e293b;
+      line-height: 1.6;
+    }
+  }
+
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+
+    .term-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+
+      .term {
+        display: block;
+        font-weight: 700;
+        color: #1d4ed8;
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+      }
+
+      .definition {
+        font-size: 0.875rem;
+        color: #475569;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+
+  .theorem-card {
+    border-left: 4px solid #8b5cf6;
+    background: #faf5ff;
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 0.75rem;
+
+    .theorem-name {
+      display: block;
+      font-weight: 700;
+      color: #6d28d9;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      margin: 0;
+      color: #374151;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  }
+
+  .example-card {
+    border: 1px solid #e0f2fe;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    background: #f0f9ff;
+    margin-bottom: 1rem;
+
+    .problem {
+      color: #0c4a6e;
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .steps {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+
+      li {
+        color: #1e293b;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+    }
+
+    .solution {
+      margin: 0;
+      color: #0c4a6e;
+      font-size: 0.9rem;
+      background: #e0f2fe;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+    }
+  }
+
+  .quiz-cta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: #eff6ff;
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+
+    p {
+      margin: 0;
+      color: #1e40af;
+      font-weight: 500;
+    }
+
+    .start-quiz-btn {
+      padding: 0.65rem 1.75rem;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+
+      &:hover { background: #1d4ed8; }
+    }
+  }
+}

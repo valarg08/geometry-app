@@ -1,0 +1,46 @@
+<div class="quiz-view">
+  <header class="quiz-header">
+    <button class="back-btn" (click)="backToLesson.emit()">&#8592; Back to Lesson</button>
+    <h1>{{ title }}</h1>
+    <p class="question-count">{{ questions.length }} questions</p>
+  </header>
+
+  @if (!quizDone()) {
+    <div class="questions-list">
+      @for (q of questions; track q.id; let i = $index) {
+        <app-question-card
+          [question]="q"
+          [number]="i + 1"
+          (answered)="onAnswered(i, $event)"
+        />
+      }
+    </div>
+
+    @if (!allAnswered) {
+      <p class="progress-hint">Answer all {{ questions.length }} questions to see your score.</p>
+    }
+  }
+
+  @if (quizDone()) {
+    <div class="score-summary">
+      <div class="grade-circle" [class.passing]="percentage >= 70" [class.failing]="percentage < 70">
+        <span class="grade-letter">{{ grade }}</span>
+        <span class="grade-pct">{{ percentage }}%</span>
+      </div>
+      <h2>Quiz Complete!</h2>
+      <p class="score-text">
+        You scored <strong>{{ score() }} / {{ questions.length }}</strong> correct.
+      </p>
+      <div class="answers-breakdown">
+        @for (a of answers(); track $index; let i = $index) {
+          <span class="answer-dot" [class.correct]="a" [class.wrong]="!a" [title]="'Q' + (i+1) + ': ' + (a ? 'Correct' : 'Incorrect')">
+            {{ a ? '✓' : '✗' }}
+          </span>
+        }
+      </div>
+      <div class="summary-actions">
+        <button class="btn-secondary" (click)="backToLesson.emit()">Back to Lesson</button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:bim.easyaccessmaterials.com)",
+      "Bash(mkdir -p \"c:/workspace/GeomentryApp/src/app/models\" \"c:/workspace/GeomentryApp/src/app/data\")"
+    ],
+    "additionalDirectories": [
+      "c:\\workspace\\GeomentryApp\\src\\app"
+    ]
+  }
+}

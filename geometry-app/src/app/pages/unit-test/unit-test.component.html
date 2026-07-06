@@ -1,0 +1,25 @@
+@if (chapter() === null) {
+  <div class="not-found">
+    <h2>Chapter not found.</h2>
+    <a routerLink="/">&#8592; Back to Home</a>
+  </div>
+} @else {
+  <div class="unit-test-page">
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Chapter {{ chapter()!.number }} Test</span>
+    </nav>
+
+    <app-quiz-view
+      [questions]="chapter()!.unitTest"
+      [title]="'Chapter ' + chapter()!.number + ' Unit Test: ' + chapter()!.title"
+      (backToLesson)="backHome()"
+      (quizCompleted)="onTestCompleted($event)"
+    />
+
+    <div class="back-home">
+      <a routerLink="/">&#8592; Back to Dashboard</a>
+    </div>
+  </div>
+}

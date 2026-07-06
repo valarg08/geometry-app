@@ -1,0 +1,47 @@
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <a routerLink="/" class="brand-link">
+      <span class="brand-icon">&#9651;</span>
+      <span class="brand-text">Geometry</span>
+    </a>
+  </div>
+
+  <div class="sidebar-scroll">
+    @for (chapter of curriculum.chapters; track chapter.id) {
+      <div class="chapter-group">
+        <button
+          class="chapter-toggle"
+          [class.expanded]="isExpanded(chapter.id)"
+          (click)="toggleChapter(chapter.id)">
+          <span class="chapter-label">
+            <span class="chapter-num">Ch {{ chapter.number }}</span>
+            <span class="chapter-title">{{ chapter.title }}</span>
+          </span>
+          <span class="chapter-progress">{{ chapterProgress(chapter.id) }}</span>
+          <span class="chevron">&#8250;</span>
+        </button>
+
+        @if (isExpanded(chapter.id)) {
+          <div class="section-list">
+            @for (section of chapter.sections; track section.id) {
+              <a
+                class="section-link"
+                [class.done]="isSectionDone(section.id)"
+                [routerLink]="['/section', section.id]"
+                routerLinkActive="active">
+                <span class="section-check">{{ isSectionDone(section.id) ? '✓' : '○' }}</span>
+                <span class="section-title">{{ section.sectionNumber }}. {{ section.sectionTitle }}</span>
+              </a>
+            }
+            <a
+              class="unit-test-link"
+              [routerLink]="['/unit-test', chapter.id]"
+              routerLinkActive="active">
+              &#9654; Chapter {{ chapter.number }} Test
+            </a>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</nav>

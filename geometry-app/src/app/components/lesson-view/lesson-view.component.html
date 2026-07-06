@@ -1,0 +1,61 @@
+<div class="lesson-view">
+  <header class="lesson-header">
+    <span class="section-num">{{ section.sectionNumber }}</span>
+    <h1>{{ section.sectionTitle }}</h1>
+  </header>
+
+  <section class="card objectives">
+    <h2>Learning Objectives</h2>
+    <ul>
+      @for (obj of section.lesson.objectives; track obj) {
+        <li>{{ obj }}</li>
+      }
+    </ul>
+  </section>
+
+  <section class="card key-terms">
+    <h2>Key Terms &amp; Definitions</h2>
+    <div class="terms-grid">
+      @for (kt of section.lesson.keyTerms; track kt.term) {
+        <div class="term-card">
+          <span class="term">{{ kt.term }}</span>
+          <p class="definition">{{ kt.definition }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (section.lesson.theorems.length > 0) {
+    <section class="card theorems">
+      <h2>Theorems &amp; Postulates</h2>
+      @for (t of section.lesson.theorems; track t.name) {
+        <div class="theorem-card">
+          <span class="theorem-name">{{ t.name }}</span>
+          <p>{{ t.statement }}</p>
+        </div>
+      }
+    </section>
+  }
+
+  <section class="card examples">
+    <h2>Worked Examples</h2>
+    @for (ex of section.lesson.workedExamples; track $index) {
+      <div class="example-card">
+        <p class="problem"><strong>Problem:</strong> {{ ex.problem }}</p>
+        <ol class="steps">
+          @for (step of ex.steps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+        <p class="solution"><strong>Answer:</strong> {{ ex.solution }}</p>
+      </div>
+    }
+  </section>
+
+  <div class="quiz-cta">
+    <p>Ready to test your knowledge?</p>
+    <button class="start-quiz-btn" (click)="startQuiz.emit()">
+      Take Section Quiz &rarr;
+    </button>
+  </div>
+</div>

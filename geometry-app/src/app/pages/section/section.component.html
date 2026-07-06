@@ -1,0 +1,38 @@
+@if (section() === null) {
+  <div class="not-found">
+    <h2>Section not found.</h2>
+    <a routerLink="/">&#8592; Back to Home</a>
+  </div>
+} @else {
+  <div class="section-page">
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>{{ chapter()?.title }}</span>
+      <span>/</span>
+      <span>{{ section()!.sectionNumber }}</span>
+    </nav>
+
+    @if (!showQuiz()) {
+      <app-lesson-view [section]="section()!" (startQuiz)="showQuiz.set(true)" />
+    } @else {
+      <app-quiz-view
+        [questions]="section()!.quiz"
+        [title]="section()!.sectionNumber + ' Quiz: ' + section()!.sectionTitle"
+        (backToLesson)="showQuiz.set(false)"
+        (quizCompleted)="onQuizCompleted($event)"
+      />
+    }
+
+    <div class="section-nav">
+      @if (prevSectionId()) {
+        <a class="nav-btn prev" [routerLink]="['/section', prevSectionId()]">&#8592; Previous</a>
+      } @else {
+        <span></span>
+      }
+      @if (nextSectionId()) {
+        <a class="nav-btn next" [routerLink]="['/section', nextSectionId()]">Next &#8594;</a>
+      }
+    </div>
+  </div>
+}

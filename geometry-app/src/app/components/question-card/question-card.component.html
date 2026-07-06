@@ -1,0 +1,56 @@
+<div class="question-card">
+  <p class="question-number">Question {{ number }}</p>
+  <p class="question-text">{{ question.question }}</p>
+
+  @if (question.type === 'multiple-choice') {
+    <div class="options">
+      @for (opt of question.options; track opt) {
+        <label
+          class="option"
+          [class.correct]="submitted() && opt === question.correctAnswer"
+          [class.wrong]="submitted() && opt === userAnswer() && !isCorrect()"
+          [class.selected]="!submitted() && opt === userAnswer()">
+          <input
+            type="radio"
+            [name]="question.id"
+            [value]="opt"
+            [disabled]="submitted()"
+            [checked]="userAnswer() === opt"
+            (change)="selectOption(opt)"
+          />
+          {{ opt }}
+        </label>
+      }
+    </div>
+  }
+
+  @if (question.type === 'short-answer') {
+    <textarea
+      rows="3"
+      [disabled]="submitted()"
+      [value]="userAnswer()"
+      (input)="userAnswer.set($any($event.target).value)"
+      placeholder="Type your answer here...">
+    </textarea>
+  }
+
+  @if (!submitted()) {
+    <button class="submit-btn" [disabled]="!userAnswer()" (click)="submit()">
+      Submit Answer
+    </button>
+  }
+
+  @if (submitted()) {
+    <div class="feedback" [class.correct]="isCorrect()" [class.incorrect]="!isCorrect()">
+      @if (isCorrect()) {
+        <p class="result-icon">✓ Correct!</p>
+      } @else {
+        <p class="result-icon">✗ Incorrect</p>
+        <p class="correct-answer"><strong>Correct Answer:</strong> {{ question.correctAnswer }}</p>
+      }
+      <div class="explanation">
+        <strong>Explanation:</strong> {{ question.explanation }}
+      </div>
+    </div>
+  }
+</div>

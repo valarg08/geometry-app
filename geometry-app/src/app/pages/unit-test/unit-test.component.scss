@@ -1,0 +1,33 @@
+.unit-test-page {
+  max-width: 900px;
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+    color: #94a3b8;
+
+    a { color: #3b82f6; text-decoration: none; &:hover { text-decoration: underline; } }
+    span { color: #cbd5e1; }
+  }
+
+  .back-home {
+    margin-top: 2rem;
+    a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      &:hover { text-decoration: underline; }
+    }
+  }
+}
+
+.not-found {
+  padding: 3rem;
+  text-align: center;
+  color: #64748b;
+  a { color: #3b82f6; text-decoration: none; }
+}

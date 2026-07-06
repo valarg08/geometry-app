@@ -1,0 +1,61 @@
+<div class="home-page">
+  <header class="home-header">
+    <h1>Geometry — Big Ideas Math</h1>
+    <p class="subtitle">Interactive lessons, quizzes, and chapter tests covering all 11 chapters.</p>
+  </header>
+
+  <section class="overall-progress">
+    <div class="progress-stats">
+      <div class="stat">
+        <span class="stat-value">{{ progress.totalCompleted() }}</span>
+        <span class="stat-label">Sections Completed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">{{ totalSections() }}</span>
+        <span class="stat-label">Total Sections</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">{{ overallPercent() }}%</span>
+        <span class="stat-label">Overall Progress</span>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" [style.width.%]="overallPercent()"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapters-grid">
+    @for (chapter of curriculum.chapters; track chapter.id) {
+      <div class="chapter-card">
+        <div class="chapter-card-header">
+          <span class="ch-label">Chapter {{ chapter.number }}</span>
+          <span class="ch-pct" [class.done]="chapterProgress(chapter).pct === 100">
+            {{ chapterProgress(chapter).done }}/{{ chapterProgress(chapter).total }}
+          </span>
+        </div>
+        <h2 class="ch-title">{{ chapter.title }}</h2>
+
+        <div class="ch-progress-bar">
+          <div class="ch-bar-fill" [style.width.%]="chapterProgress(chapter).pct"></div>
+        </div>
+
+        <div class="ch-actions">
+          @if (firstIncompleteSection(chapter) !== null) {
+            <a class="btn-continue" [routerLink]="['/section', firstIncompleteSection(chapter)]">
+              Continue &rarr;
+            </a>
+          } @else {
+            <a class="btn-review" [routerLink]="['/section', chapter.sections[0].id]">
+              Review
+            </a>
+          }
+          <a class="btn-test" [routerLink]="['/unit-test', chapter.id]">
+            Chapter Test
+          </a>
+        </div>
+      </div>
+    }
+  </section>
+</div>
